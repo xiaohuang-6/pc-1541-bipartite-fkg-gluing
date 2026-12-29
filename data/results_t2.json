@@ -1,0 +1,26 @@
+{
+  "arb_80dps": {
+    "exact_q3_Z": "852",
+    "exact_q3_min_fkg": "896",
+    "exact_q4_Z": "49668",
+    "exact_q4_min_fkg": "5598720",
+    "exact_q5_Z": "1221920",
+    "exact_q5_min_fkg": "1684094976",
+    "jensen_q3_m1": "0.0000000000000000e+00",
+    "jensen_q3_m2": "2.5000000000000000e-01",
+    "jensen_q3_m5": "4.6875000000000000e-01",
+    "jensen_q4_m1": "0.0000000000000000e+00",
+    "jensen_q4_m2": "5.5555555555555552e-02",
+    "jensen_q4_m5": "2.2247942386831276e-01"
+  },
+  "dps": 80,
+  "sympy": {
+    "I1_base_exact": "t + (q - 2)*s - (q - 1)*t**2",
+    "I1_pt_m1_exact": "w*(w - 1)**2*(q + w - 1)**2/(q + w**3 - 1)**2",
+    "I2_pt_m1_exact": "(w - 1)**2*(q + w - 2)*(q + w - 1)**2/((q + w**3 - 1)*(q + w**2 + w - 2))",
+    "I3_d2_along_ray": "-2*(q - 1)*(q**2 + 3*q*w - 4*q + w**2 - 5*w + 4)/(q + w**2 + w - 2)",
+    "I3_pt_m1_exact": "(w - 1)**2*(q + w - 1)**2*(q*w + q + w**2 - 2*w - 1)/(q + w**3 - 1)**2",
+    "all_symbolic_checks_passed": true
+  },
+  "theorem": "T2_A_le_3_all_q_all_beta_strong_FKG"
+}

@@ -1,0 +1,27 @@
+{
+  "dps": 80,
+  "theorem": "T4_unified_gluing_and_separation",
+  "witnesses": {
+    "a3_plus_k3_q4": {
+      "A": 5,
+      "Z": 261324,
+      "min_fkg_diff": 0,
+      "outside_7410_12371": true,
+      "q": 4
+    },
+    "k4_subdiv_q4": {
+      "A": 4,
+      "Z": 33828,
+      "min_fkg_diff": 314928,
+      "outside_7410_12371": true,
+      "q": 4
+    },
+    "lam_plus_k3_q4": {
+      "A": 6,
+      "Z": 322812,
+      "min_fkg_diff": 0,
+      "outside_7410_12371": true,
+      "q": 4
+    }
+  }
+}

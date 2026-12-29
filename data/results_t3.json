@@ -1,0 +1,18 @@
+{
+  "dps": 80,
+  "ma_12371_nonbiclique_q4": {
+    "Z": 7692,
+    "min_fkg_diff": 648,
+    "min_fkg_ratio_arb80": "1.0473372781065089"
+  },
+  "random_trees_all_p1_p5_passed": 100,
+  "sympy": {
+    "all_identities_exact_zero": true,
+    "p1_cross_bound": "A*(1+g)^2*(rS+R) + R*g*(1+g) + rS*g^2 >= 0",
+    "p2_dg_du": "d*(b*v + d - v + 1)/(b*u + d)**2",
+    "p2_dg_dv": "u*(b - 1)/(b*u + d)",
+    "p2_gap_numerator_over_u": "b*(1 - u) - (b - 1)*(1 - v) == Delta(d) - Delta(d+1)",
+    "p5_convex_identity": "(a*D_d + b*r_d*D_{d+1}) / (a + b*r_d)"
+  },
+  "theorem": "T3_laminar_strong_FKG_all_q"
+}

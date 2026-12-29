@@ -1,0 +1,136 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "Dreidel graph P(f(u)=1|f(v)=1) = 23/56",
+      "computed_value": "23/56",
+      "flagged": false,
+      "id": "AUD-01",
+      "mode": "checked_by_calculation",
+      "relative_diff": 0.0,
+      "source": "arXiv:2001.11566v2 (p. 49, Fig. 13)",
+      "source_value": "23/56"
+    },
+    {
+      "claim": "Dreidel graph P(f(u)=1|f(v)=f(w)=1) = 9/22",
+      "computed_value": "9/22",
+      "flagged": false,
+      "id": "AUD-02",
+      "mode": "checked_by_calculation",
+      "relative_diff": 0.0,
+      "source": "arXiv:2001.11566v2 (p. 49, Fig. 13)",
+      "source_value": "9/22"
+    },
+    {
+      "claim": "Dreidel graph {f(u)=f(v)} and {f(v)=f(w)} negatively correlated",
+      "computed_value": "-1/784",
+      "flagged": false,
+      "id": "AUD-03",
+      "mode": "checked_by_calculation",
+      "relative_diff": 0.0,
+      "source": "arXiv:2001.11566v2 (p. 49, Fig. 13)",
+      "source_value": "< 0"
+    },
+    {
+      "claim": "Peled-Spinka cites 9-vertex FKG lattice counterexample; minimal vertex count is 7 (G_7)",
+      "computed_value": "7",
+      "flagged": true,
+      "id": "AUD-04",
+      "mode": "checked_by_calculation",
+      "note": "G_7 violates full FKG lattice condition with defect -8 at q=3 (-(q-1)^3(q-2)^3 for all q>=3); dreidel (9v) violates the stronger 3-vertex marginal FKG and equality-pair correlation.",
+      "relative_diff": 0.2222222222222222,
+      "source": "arXiv:2001.11566v2 (p. 48) vs #7410 / Theorem 5",
+      "source_value": "9"
+    },
+    {
+      "claim": "Bib entry [64] in v2 references OWR_2017_01.pdf on mfo.de; live HTTP download returned 26-byte NotFound JSON",
+      "computed_value": "NotFound (26 bytes)",
+      "flagged": true,
+      "id": "AUD-05",
+      "mode": "checked_by_calculation",
+      "note": "Primary citation [64] (Oberwolfach report, Jan 2017, p. 76 Q5) is relocated/not served at the hardcoded URL printed in v2 ref [64].",
+      "relative_diff": 1.0,
+      "source": "arXiv:2001.11566v2 (p. 48, 54)",
+      "source_value": "live URL"
+    },
+    {
+      "claim": "Seven-vertex masks 3,5,14 yield w1=w8=10, w9=2, w0=46 at q=3",
+      "computed_value": "[10, 10, 2, 46]",
+      "flagged": false,
+      "id": "AUD-06",
+      "mode": "checked_by_calculation",
+      "relative_diff": 0.0,
+      "source": "OpenRSI-Foundation/physics-commons#7410 (Sec. 4)",
+      "source_value": "[10, 10, 2, 46]"
+    },
+    {
+      "claim": "Laminar example [12345,12345,12,34] at q=4 is PA (Theorem 3 strengthens to full FKG lattice >= 0)",
+      "computed_value": "min_fkg=648",
+      "flagged": true,
+      "id": "AUD-07",
+      "mode": "checked_by_calculation",
+      "note": "Theorem 3 strictly upgrades #12371's PA conclusion on this entire class to the full FKG lattice condition (min defect = 648 on this witness).",
+      "relative_diff": 0.0,
+      "source": "OpenRSI-Foundation/physics-commons#12371 (Scope)",
+      "source_value": "PA (>= 0)"
+    },
+    {
+      "claim": "Peled-Spinka uses 9-vertex dreidel for 3-vertex marginal FKG & eq-cov failure; 8-vertex G_8 violates both for all q>=3",
+      "computed_value": "8",
+      "flagged": true,
+      "id": "AUD-08",
+      "mode": "checked_by_calculation",
+      "note": "G_8 (masks [21,26,7], obs=(0,2,3)) gives Z=204, P(u|v)=11/17 > 9/14=P(u|vw), gap 2.59x stronger than dreidel, Cov=-1/578.",
+      "relative_diff": 0.1111111111111111,
+      "source": "arXiv:2001.11566v2 (p. 49, Fig. 13) vs Theorem 5 (G_8)",
+      "source_value": "9"
+    }
+  ],
+  "checked_by_calculation_count": 8,
+  "flagged_count": 4,
+  "manual_reading_only": [
+    {
+      "citation": "R. Peled and Y. Spinka, Three lectures on random proper colorings of Z^d (v2, 24 May 2022), pp. 48-49",
+      "id": "MAN-01",
+      "mode": "manual_reading_only",
+      "pdf_sha256": "ca413f5a989e727e4a08fba07c37063f6a44d0144d681eb44011ccda1f1d4ec5",
+      "source": "arXiv:2001.11566v2"
+    },
+    {
+      "citation": "J. Kahn and N. Weininger, Positive association in the fractional fuzzy Potts model, Ann. Probab. 35(6), 2038-2043 (2007)",
+      "doi": "10.1214/009117907000000042",
+      "id": "MAN-02",
+      "mode": "manual_reading_only",
+      "pdf_sha256": "b9cc72b795a2e9c443f97cb0f607ad23055d147da9d69de093061364c00c68dc",
+      "source": "arXiv:0711.3136v1"
+    },
+    {
+      "citation": "S. J. Ferreira and A. D. Sokal, Antiferromagnetic Potts Models on the Square Lattice: A High-Precision Monte Carlo Study, J. Stat. Phys. 96, 461-530 (1999), Appendix A",
+      "doi": "10.1023/a:1004599121565",
+      "id": "MAN-03",
+      "mode": "manual_reading_only",
+      "pdf_sha256": "e8091b3d1d3203e69e6b01087469fd9b18cf3ca8bfeaeadfb74949b95d9f6efe",
+      "source": "arXiv:cond-mat/9811345"
+    },
+    {
+      "citation": "C. M. Fortuin, P. W. Kasteleyn, and J. Ginibre, Correlation inequalities on some partially ordered sets, Commun. Math. Phys. 22, 89-103 (1971)",
+      "id": "MAN-04",
+      "mode": "manual_reading_only",
+      "source": "DOI:10.1007/bf01651330"
+    },
+    {
+      "citation": "O. Haggstrom, Positive correlations in the fuzzy Potts model, Ann. Appl. Probab. 9, 1149-1159 (1999)",
+      "id": "MAN-05",
+      "mode": "manual_reading_only",
+      "source": "DOI:10.1214/aoap/1029962867"
+    },
+    {
+      "citation": "P. C. Fishburn, P. G. Doyle, and L. A. Shepp, The Match Set of a Random Permutation Has the FKG Property, Ann. Probab. 16(3), 1194-1214 (1988)",
+      "id": "MAN-06",
+      "mode": "manual_reading_only",
+      "source": "DOI:10.1214/aop/1176991685"
+    }
+  ],
+  "manual_reading_only_count": 6,
+  "problem": "PC-001541",
+  "schema": "pc-audit/1"
+}
