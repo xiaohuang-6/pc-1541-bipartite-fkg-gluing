@@ -63,6 +63,40 @@ static std::vector<i128> exact_wA(int A, const std::vector<std::pair<u32, int>>&
     return w;
 }
 
+// Exact integer weights for uniform coupling w = 1/2 (beta = ln 2), scaled by prod 2^{|nb|}
+static std::vector<i128> exact_wA_whalf(int A, const std::vector<u32>& nbs, int q) {
+    std::vector<i128> w(1u << A, 0);
+    int total = 1;
+    for (int i = 0; i < A; ++i) total *= q;
+    int a[8] = {0};
+    for (int code = 0; code < total; ++code) {
+        int tmp = code;
+        u32 mask = 0;
+        for (int i = 0; i < A; ++i) {
+            int c = tmp % q;
+            tmp /= q;
+            a[i] = c;
+            if (c == 0) mask |= (1u << i);
+        }
+        i128 wt = 1;
+        for (u32 nb : nbs) {
+            std::array<int, 16> cnt{};
+            int deg = popc(nb);
+            u32 t = nb;
+            while (t) {
+                int i = __builtin_ctz(t);
+                t &= t - 1;
+                cnt[a[i]]++;
+            }
+            i128 fac = 0;
+            for (int c = 0; c < q; ++c) fac += (i128(1) << (deg - cnt[c]));
+            wt *= fac;
+        }
+        w[mask] += wt;
+    }
+    return w;
+}
+
 // Minimum FKG lattice defect w(s|t)*w(s&t) - w(s)*w(t) over incomparable (s, t)
 static i128 min_fkg_defect(const std::vector<i128>& w, u32* bs = nullptr, u32* bt = nullptr) {
     int S = (int)w.size();
@@ -222,7 +256,20 @@ int main() {
     // Also glue K_3-subdiv (deg_B=2) to |A|=3 arbitrary-B block at vertex 2, q=4:
     auto w_t4_mix = exact_wA(5, {{3,1},{5,1},{6,1}, {28,1},{12,2},{20,1}}, 4);
     i128 t4_mix_fkg = min_fkg_defect(w_t4_mix);
-    if (t4_min_fkg < 0 || t4_mix_fkg < 0) return 6;
+    // Lemma 4.1 (finite-beta biclique) + finite-beta gluing at w = 1/2, q = 3 (exact scaled __int128):
+    auto w_k42_h = exact_wA_whalf(4, {15u, 15u}, 3);
+    i128 t4_k42_h_Z = sum_vec(w_k42_h);
+    i128 t4_k42_h_fkg = min_fkg_defect(w_k42_h);
+    auto w_b2_h = exact_wA_whalf(3, {3u, 5u, 6u, 7u}, 3);
+    auto w_glu_h = exact_wA_whalf(6, {15u, 15u, 24u, 40u, 48u, 56u}, 3);
+    for (int m = 0; m < 64; ++m) {
+        i128 denom = ((m >> 3) & 1) ? 1 : 2;
+        if (w_glu_h[m] * denom != w_k42_h[m & 15] * w_b2_h[(m >> 3) & 7]) return 14;
+    }
+    i128 t4_glu_h_Z = sum_vec(w_glu_h);
+    i128 t4_glu_h_fkg = min_fkg_defect(w_glu_h);
+    double t4_k43_pt = min_fkg_pos_temp(4, {{15, 3}}, 4, 0.35);
+    if (t4_min_fkg < 0 || t4_mix_fkg < 0 || t4_k42_h_fkg < 0 || t4_glu_h_fkg < 0 || t4_k43_pt < -1e-15) return 6;
 
     // T5: Exact G7 and Dreidel checks for q=3,4,5 + exhaustive V<=6 q=3 check!
     i128 g7_q3 = 0, g7_q4 = 0, g7_q5 = 0;
@@ -360,6 +407,11 @@ int main() {
               << ",\"t3_lam_deep\":" << to_str(t3_lam_deep)
               << ",\"t4_lam_plus_k3\":" << to_str(t4_min_fkg)
               << ",\"t4_a3_plus_k3\":" << to_str(t4_mix_fkg)
+              << ",\"t4_biclique_k42_q3_whalf_Z\":" << to_str(t4_k42_h_Z)
+              << ",\"t4_biclique_k42_q3_whalf_min_fkg\":" << to_str(t4_k42_h_fkg)
+              << ",\"t4_biclique_plus_a3_q3_whalf_Z\":" << to_str(t4_glu_h_Z)
+              << ",\"t4_biclique_plus_a3_q3_whalf_min_fkg\":" << to_str(t4_glu_h_fkg)
+              << ",\"t4_k43_q4_w035_min_fkg\":" << t4_k43_pt
               << ",\"t5_g7_q3\":" << to_str(g7_q3)
               << ",\"t5_g7_q4\":" << to_str(g7_q4)
               << ",\"t5_g7_q5\":" << to_str(g7_q5)

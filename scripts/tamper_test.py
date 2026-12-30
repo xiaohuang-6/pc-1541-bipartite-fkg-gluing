@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""32 adversarial math, code, audit, and SHA-256 manifest tamper tests for PC-1541."""
+"""35 adversarial math, code, audit, and SHA-256 manifest tamper tests for PC-1541."""
 from __future__ import annotations
 
 import json
@@ -70,6 +70,10 @@ def main() -> None:
         ("30_manifest_byte_flip_readme", lambda r: (r / "README.md").write_text((r / "README.md").read_text(encoding="utf-8") + " ", encoding="utf-8"), True, False),
         ("31_manifest_extra_untracked_file", lambda r: (r / "rogue.txt").write_text("tamper\n", encoding="utf-8"), True, False),
         ("32_manifest_bad_hash", lambda r: jmod(r / "manifest.json", lambda d: d["files"]["LICENSE"].update({"sha256": "0" * 64})), True, False),
+        # Revision-1 tamper tests (Haggstrom attribution + Lemma 4.1 biclique finite-beta checks)
+        ("33_t1_attribution_tamper", lambda r: jmod(r / "data/results_t1.json", lambda d: d.update({"attribution": "new_theorem"})), False, False),
+        ("34_t4_biclique_min_fkg", lambda r: jmod(r / "data/results_t4.json", lambda d: d["biclique_lemma"].update({"k42_q3_whalf_min_fkg": -1})), False, False),
+        ("35_cpp_biclique_tamper", lambda r: (r / "cpp/crosscheck.cpp").write_text((r / "cpp/crosscheck.cpp").read_text(encoding="utf-8").replace("t4_k42_h_fkg < 0", "t4_k42_h_fkg < 999999999999"), encoding="utf-8"), False, True),
     ]
     print(f"Running {len(tests)} adversarial tamper tests...")
     for name, fn, chk_m, run_c in tests:

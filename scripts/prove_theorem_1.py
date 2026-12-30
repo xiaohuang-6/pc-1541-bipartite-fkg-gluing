@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Theorem 1: Strong FKG lattice condition for bipartite graphs with deg_B(b) <= 2.
+"""Theorem 1 (corollary of Haggstrom 1999; NOT claimed as a new result):
+Strong FKG lattice condition for bipartite graphs with deg_B(b) <= 2.
 
-Holds for ALL q >= 2, ALL multigraphs on A (arbitrary parallel B-vertices), and
-ALL temperatures beta in (-inf, +inf] (antiferromagnetic & ferromagnetic Potts),
-with arbitrary multi-site pinning stability on A.
+Summing out degree-2 B-vertices reduces the marginal law on A to a ferromagnetic
+q-state Potts model (Edwards-Sokal coupling of random-cluster measure phi_{p,q}),
+so X_A is precisely the fuzzy Potts measure nu_{phi_{p,q}, alpha} with alpha = 1/q.
+Since alpha * q = 1 >= 1 and (1 - alpha) * q = q - 1 >= 1 for all q >= 2, the
+positive (FKG) lattice condition follows directly from Haggstrom (1999),
+DOI 10.1214/aoap/1029962867 (as stated in Kahn-Weininger, arXiv:0711.3136v1, p. 2).
+A self-contained FK proof of this alpha = 1/q special case is kept for completeness
+and independent verification only.
 """
 from __future__ import annotations
 
@@ -47,8 +53,22 @@ def verify_coupling_ratio_sympy() -> dict[str, str]:
     assert ratio_minus_1 == (w - 1) ** 2 / (q + 2 * w - 2), ratio_minus_1
     # Zero-temp limit w=0 gives (q-1)/(q-2)
     assert sp.simplify(((q - 1 + w**2) / (q - 2 + 2 * w)).subs(w, 0) - (q - 1) / (q - 2)) == 0
+    # Haggstrom (1999) fuzzy Potts condition at alpha = 1/q: alpha*q = 1, (1 - alpha)*q = q - 1 >= 1
+    alpha = 1 / q
+    assert sp.simplify(alpha * q - 1) == 0
+    assert sp.simplify((1 - alpha) * q - (q - 1)) == 0
+    for qv in range(2, 11):
+        assert sp.Rational(1, qv) * qv >= 1 and (1 - sp.Rational(1, qv)) * qv >= 1
+    # Edwards-Sokal single-edge identity: lam**delta = lam * ((1 - p) + p * delta) with p = 1 - 1/lam
+    lam_s = sp.Symbol("lam", positive=True)
+    p_s = 1 - 1 / lam_s
+    assert sp.simplify(lam_s * ((1 - p_s) + p_s * 0) - 1) == 0
+    assert sp.simplify(lam_s * ((1 - p_s) + p_s * 1) - lam_s) == 0
     return {
         "alpha_minus_gamma": str(diff),
+        "edwards_sokal_p": "1 - 1/lam",
+        "haggstrom_alpha": "1/q",
+        "haggstrom_conditions": "alpha*q = 1 >= 1 and (1 - alpha)*q = q - 1 >= 1 (q >= 2)",
         "uniform_ratio_minus_1": str(ratio_minus_1),
         "zero_temp_lambda": "(q - 1)/(q - 2)",
     }
@@ -187,6 +207,9 @@ def main() -> None:
     arb = arb_cert_pos_temp()
     res = {
         "theorem": "T1_degB_le_2_strong_FKG",
+        "attribution": "corollary_of_Haggstrom_1999_not_claimed_new",
+        "haggstrom_doi": "10.1214/aoap/1029962867",
+        "haggstrom_source_ref": "arXiv:0711.3136v1 p. 2",
         "sympy": sym,
         "fk_proof_verification": fk,
         "exact_instances": exact_checks,

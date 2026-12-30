@@ -15,6 +15,7 @@
     "q6_b1.0": "1.0843743127175531",
     "q6_b3.0": "1.2202435144055896"
   },
+  "attribution": "corollary_of_Haggstrom_1999_not_claimed_new",
   "dps": 80,
   "exact_instances": {
     "C6_q3": {
@@ -58,8 +59,13 @@
     "checked_eta_states": 24,
     "exact_potts_fk_match": true
   },
+  "haggstrom_doi": "10.1214/aoap/1029962867",
+  "haggstrom_source_ref": "arXiv:0711.3136v1 p. 2",
   "sympy": {
     "alpha_minus_gamma": "(w1 - 1)*(w2 - 1)",
+    "edwards_sokal_p": "1 - 1/lam",
+    "haggstrom_alpha": "1/q",
+    "haggstrom_conditions": "alpha*q = 1 >= 1 and (1 - alpha)*q = q - 1 >= 1 (q >= 2)",
     "uniform_ratio_minus_1": "(w - 1)**2/(q + 2*w - 2)",
     "zero_temp_lambda": "(q - 1)/(q - 2)"
   },

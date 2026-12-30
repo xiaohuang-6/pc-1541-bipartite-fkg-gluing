@@ -1,4 +1,14 @@
 {
+  "biclique_lemma": {
+    "dual_identity_checked_cases": "K32_q3,K42_q3,K33_q4,K41_q5,inhom_K32_q3",
+    "finite_temp_gluing_identity_exact": true,
+    "k42_plus_a3_q3_whalf_Z": 3233783835,
+    "k42_plus_a3_q3_whalf_min_fkg": 0,
+    "k42_q3_whalf_Z": 44259,
+    "k42_q3_whalf_min_fkg": 297824,
+    "k42_q3_whalf_scale": 256,
+    "k53_q4_w035_min_ratio_arb80": "1.0724262244987155"
+  },
   "dps": 80,
   "theorem": "T4_unified_gluing_and_separation",
   "witnesses": {

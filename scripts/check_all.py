@@ -106,6 +106,7 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
     assert t3_mn == 648, t3_mn
 
     t4_wit = T4.verify_gluing_fkg_preservation()
+    t4_bic = T4.verify_biclique_lemma()
 
     # Load stored JSON results and cross-check every key against fresh calculations
     d1 = json.loads((repo / "data" / "results_t1.json").read_text(encoding="utf-8"))
@@ -117,12 +118,14 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
     audit = json.loads((repo / "data" / "audit_report.json").read_text(encoding="utf-8"))
 
     assert d1["sympy"] == t1_sym and d1["fk_proof_verification"] == t1_fk and d1["arb_80dps"] == t1_arb
+    assert d1["attribution"] == "corollary_of_Haggstrom_1999_not_claimed_new"
+    assert d1["haggstrom_doi"] == "10.1214/aoap/1029962867"
     assert d1["dps"] == 80
     assert d2["sympy"] == t2_sym and d2["arb_80dps"] == t2_arb
     assert d2["dps"] == 80
     assert d3["sympy"] == t3_sym and d3["ma_12371_nonbiclique_q4"]["min_fkg_diff"] == t3_mn
     assert d3["dps"] == 80
-    assert d4["witnesses"] == t4_wit and d4["dps"] == 80
+    assert d4["witnesses"] == t4_wit and d4["biclique_lemma"] == t4_bic and d4["dps"] == 80
 
     # Re-verify T5 exact symbolic polynomials directly
     import sympy as sp
@@ -182,6 +185,10 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
         assert str(cpp_out["t3_lam5"]) == str(d3["ma_12371_nonbiclique_q4"]["min_fkg_diff"])
         assert str(cpp_out["t4_lam_plus_k3"]) == str(d4["witnesses"]["lam_plus_k3_q4"]["min_fkg_diff"])
         assert str(cpp_out["t4_a3_plus_k3"]) == str(d4["witnesses"]["a3_plus_k3_q4"]["min_fkg_diff"])
+        assert str(cpp_out["t4_biclique_k42_q3_whalf_Z"]) == str(d4["biclique_lemma"]["k42_q3_whalf_Z"])
+        assert str(cpp_out["t4_biclique_k42_q3_whalf_min_fkg"]) == str(d4["biclique_lemma"]["k42_q3_whalf_min_fkg"])
+        assert str(cpp_out["t4_biclique_plus_a3_q3_whalf_Z"]) == str(d4["biclique_lemma"]["k42_plus_a3_q3_whalf_Z"])
+        assert str(cpp_out["t4_biclique_plus_a3_q3_whalf_min_fkg"]) == str(d4["biclique_lemma"]["k42_plus_a3_q3_whalf_min_fkg"])
         assert cpp_out["t5_g7_q3"] == -8 and cpp_out["t5_g7_q4"] == -216 and cpp_out["t5_g7_q5"] == -1728
         assert cpp_out["t5_g8_q3_Z"] == 204 and cpp_out["t5_g8_q3_num"] == -8 and cpp_out["t5_g8_q4_num"] == -216
         assert cpp_out["t5_dr_q3_Z"] == 336 and cpp_out["t5_dr_q3_num"] == -16 and cpp_out["t5_dr_q4_num"] == -1296
@@ -192,11 +199,14 @@ def run_verification(repo: Path, check_manifest: bool = True, run_cpp_live: bool
     manifest_count = verify_manifest(repo) if check_manifest else 0
 
     return {
+        "t1_attribution": d1["attribution"],
         "t1_fk_states": d1["fk_proof_verification"]["checked_eta_states"],
         "t1_k4m_q4_min_fkg": d1["exact_instances"]["K4_mult_q4"]["min_fkg_diff"],
         "t2_exact_q4_min_fkg": d2["arb_80dps"]["exact_q4_min_fkg"],
         "t3_ma12371_q4_min_fkg": d3["ma_12371_nonbiclique_q4"]["min_fkg_diff"],
         "t3_random_trees_p1_p5": d3["random_trees_all_p1_p5_passed"],
+        "t4_biclique_k42_q3_whalf_min_fkg": d4["biclique_lemma"]["k42_q3_whalf_min_fkg"],
+        "t4_biclique_plus_a3_q3_whalf_min_fkg": d4["biclique_lemma"]["k42_plus_a3_q3_whalf_min_fkg"],
         "t4_lam_plus_k3_q4_min_fkg": d4["witnesses"]["lam_plus_k3_q4"]["min_fkg_diff"],
         "t4_a3_plus_k3_q4_min_fkg": d4["witnesses"]["a3_plus_k3_q4"]["min_fkg_diff"],
         "t5_g7_q3_defect": d5["arb_80dps"]["q3"]["g7_diff"],
